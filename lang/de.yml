@@ -1,0 +1,6 @@
+de:
+  Clesson\MCPFluent\Constant\Configuration:
+    ALLOWED_LOCALES: 'Erlaubte Sprachen'
+    DOMAIN: 'Fluent-Domain'
+  Clesson\MCPFluent\Common:
+    LOCALE: 'Sprache'

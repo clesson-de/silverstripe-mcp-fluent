@@ -1,0 +1,5 @@
+---
+Name: mcp-fluent-config
+---
+Clesson\MCP\Service\ServerConfiguration:
+  locale_provider: Clesson\MCPFluent\Content\FluentContext

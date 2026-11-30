@@ -1,0 +1,23 @@
+{
+    "name": "clesson-de/silverstripe-mcp-fluent",
+    "description": "Optional Fluent adapter for the Silverstripe CMS MCP server",
+    "type": "silverstripe-vendormodule",
+    "license": "BSD-3-Clause",
+    "require": {
+        "php": "^8.5",
+        "clesson-de/silverstripe-mcp": "^0.1",
+        "silverstripe/framework": "^6.1",
+        "tractorcow/silverstripe-fluent": "^8"
+    },
+    "autoload": {
+        "psr-4": {
+            "Clesson\\MCPFluent\\": "src/"
+        }
+    },
+    "require-dev": {
+        "clesson-de/silverstripe-codeguard": "^0.0.3"
+    },
+    "scripts": {
+        "codeguard": "silverstripe-codeguard check"
+    }
+}

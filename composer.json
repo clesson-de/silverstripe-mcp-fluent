@@ -1,21 +1,42 @@
 {
     "name": "clesson-de/silverstripe-mcp-fluent",
-    "description": "Optional Fluent adapter for the Silverstripe CMS MCP server",
+    "description": "Fluent adapter for the Silverstripe CMS MCP server: keeps AI content operations isolated per locale.",
     "type": "silverstripe-vendormodule",
+    "keywords": [
+        "silverstripe",
+        "cms",
+        "mcp",
+        "model-context-protocol",
+        "ai",
+        "fluent",
+        "multilingual"
+    ],
+    "homepage": "https://github.com/clesson-de/silverstripe-mcp-fluent",
     "license": "BSD-3-Clause",
+    "authors": [
+        {
+            "name": "Kai Feldmaier",
+            "email": "kai.feldmaier@clesson.de",
+            "homepage": "https://clesson.de"
+        }
+    ],
+    "support": {
+        "issues": "https://github.com/clesson-de/silverstripe-mcp-fluent/issues",
+        "source": "https://github.com/clesson-de/silverstripe-mcp-fluent"
+    },
     "require": {
         "php": "^8.5",
         "clesson-de/silverstripe-mcp": "^0.1",
         "silverstripe/framework": "^6.1",
         "tractorcow/silverstripe-fluent": "^8"
     },
+    "require-dev": {
+        "clesson-de/silverstripe-codeguard": "^0.0.3"
+    },
     "autoload": {
         "psr-4": {
             "Clesson\\MCPFluent\\": "src/"
         }
-    },
-    "require-dev": {
-        "clesson-de/silverstripe-codeguard": "^0.0.3"
     },
     "scripts": {
         "codeguard": "silverstripe-codeguard check"

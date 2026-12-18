@@ -1,0 +1,4 @@
+it:
+  Clesson\MCPFluent\Constant\Configuration:
+    ALLOWED_LOCALES: 'Lingue consentite'
+    DOMAIN: 'Dominio Fluent'

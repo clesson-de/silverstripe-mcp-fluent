@@ -2,5 +2,3 @@ en:
   Clesson\MCPFluent\Constant\Configuration:
     ALLOWED_LOCALES: 'Allowed languages'
     DOMAIN: 'Fluent domain'
-  Clesson\MCPFluent\Common:
-    LOCALE: 'Language'

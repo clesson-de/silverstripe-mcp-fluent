@@ -1,9 +1,12 @@
 # Silverstripe MCP Fluent Adapter
 
-[Deutsch](../silverstripe-mcp/docs/de/anleitung.md#fluent-optional-verwenden) ·
-[Français](../silverstripe-mcp/docs/fr/guide.md#utiliser-fluent-en-option) ·
-[Español](../silverstripe-mcp/docs/es/guia.md#usar-fluent-opcionalmente) ·
-[Italiano](../silverstripe-mcp/docs/it/guida.md#usare-fluent-opzionalmente)
+User guides:
+[English](https://github.com/clesson-de/silverstripe-mcp/blob/main/docs/en/userguide.md#using-fluent-optional) ·
+[Deutsch](https://github.com/clesson-de/silverstripe-mcp/blob/main/docs/de/userguide.md#fluent-optional-verwenden) ·
+[Français](https://github.com/clesson-de/silverstripe-mcp/blob/main/docs/fr/userguide.md#utiliser-fluent-en-option) ·
+[Italiano](https://github.com/clesson-de/silverstripe-mcp/blob/main/docs/it/userguide.md#usare-fluent-opzionalmente) ·
+[Nederlands](https://github.com/clesson-de/silverstripe-mcp/blob/main/docs/nl/userguide.md#fluent-gebruiken-optioneel) ·
+[Español](https://github.com/clesson-de/silverstripe-mcp/blob/main/docs/es/userguide.md#usar-fluent-opcionalmente)
 
 ## Overview
 
@@ -74,7 +77,9 @@ include locale and native persistence/provenance. With Elemental, writeable area
 relationships must be localised and point to an area not shared by another
 persisted translation, including languages outside the MCP allowlist.
 
-Run the adapter's `tests/FluentContextTest.php` with the core's isolated native
+Run the tests in the module directory with `composer install` and `vendor/bin/phpunit`
+(in-memory SQLite). Contracts that go through the MCP core's locks need
+MySQL/MariaDB and are skipped there; run these with the core's isolated native
 integration harness and a Composer autoloader containing Fluent and this package.
 
 Run the repository quality and security checks with `composer codeguard`. The

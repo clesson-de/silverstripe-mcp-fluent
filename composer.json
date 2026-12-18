@@ -31,11 +31,25 @@
         "tractorcow/silverstripe-fluent": "^8"
     },
     "require-dev": {
-        "clesson-de/silverstripe-codeguard": "^0.0.3"
+        "clesson-de/silverstripe-codeguard": "^0.0.3",
+        "phpunit/phpunit": "^11",
+        "silverstripe/sqlite3": "^4"
     },
     "autoload": {
         "psr-4": {
             "Clesson\\MCPFluent\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Clesson\\MCPFluent\\Tests\\": "tests/"
+        }
+    },
+    "config": {
+        "allow-plugins": {
+            "composer/installers": true,
+            "silverstripe/recipe-plugin": true,
+            "silverstripe/vendor-plugin": true
         }
     },
     "scripts": {

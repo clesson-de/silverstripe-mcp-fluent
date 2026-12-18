@@ -1,0 +1,4 @@
+nl:
+  Clesson\MCPFluent\Constant\Configuration:
+    ALLOWED_LOCALES: 'Toegestane talen'
+    DOMAIN: 'Fluent-domein'

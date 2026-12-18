@@ -11,12 +11,13 @@ use Clesson\MCP\Content\RequestContext;
 use Clesson\MCP\Content\SingleLanguageContext;
 use Clesson\MCP\Content\RecordSerializer;
 use Clesson\MCP\Service\ServerConfiguration;
-use Clesson\MCP\Tests\Fixture\RevisionKey;
 use Clesson\MCPFluent\Content\FluentContext;
 use Clesson\MCPFluent\Tests\Fixture\Article;
 use Clesson\MCPFluent\Tests\Fixture\DetailedArticle;
+use Clesson\MCPFluent\Tests\Fixture\RevisionKey;
 use SilverStripe\Core\Config\Config;
 use SilverStripe\Dev\SapphireTest;
+use SilverStripe\ORM\Connect\MySQLDatabase;
 use SilverStripe\ORM\DB;
 use SilverStripe\Security\Security;
 use Mcp\Server\Authorization\AccessToken;
@@ -188,6 +189,7 @@ final class FluentContextTest extends SapphireTest
     /** Static discovery marks shared fields read-only even for an otherwise writable locale model. */
     public function testSharedFieldsNeverAdvertiseWritableCapability(): void
     {
+        $this->requireSharedDatabase();
         Config::modify()->set(ServerConfiguration::class, 'locale_provider', FluentContext::class);
         Config::modify()->set(ServerConfiguration::class, 'types', ['article' => [
             'class' => Article::class, 'reviewed_writes' => true, 'immediate_writes' => true, 'fields' => [
@@ -208,6 +210,14 @@ final class FluentContextTest extends SapphireTest
         self::assertTrue($types[0]['fields']['Title']['writable']);
         self::assertFalse($types[0]['fields']['SharedValue']['writable']);
         self::assertTrue($types[0]['fields']['SharedValue']['readable']);
+    }
+
+    /** The MCP core keeps rate limits and locks in MySQL advisory locks, which SQLite does not provide. */
+    private function requireSharedDatabase(): void
+    {
+        if (!DB::get_conn() instanceof MySQLDatabase) {
+            self::markTestSkipped('MCP operations require MySQL or MariaDB (GET_LOCK).');
+        }
     }
 
     /** Persisting identical fallback text still changes the optimistic-concurrency revision. */
